@@ -9,6 +9,7 @@ import ButtonMain from './components/LibraryButton'
 import LibraryLogin from './components/LibraryLogin'
 import Office from './components/Office'
 import OfficeList from './components/OfficeList'
+import { Route, Routes } from 'react-router'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -17,10 +18,16 @@ function App() {
     <>
     
   
-    <Office />
-    <OfficeList />
-
   
+  <Office /> 
+    <OfficeList />  
+    {/*Routes>
+        <Route path="/" element={<LibraryLogin/>} />
+        <Route path="/office" element={<Office/>} />
+        <Route path="/main" element={<LibraryMain/>} />
+    </Routes>*/}
+
+ 
 
     </>
 

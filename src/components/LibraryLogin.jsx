@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import LibraryButton from './LibraryButton'
+import { Link, useNavigate } from 'react-router';
 
 function LibraryLogin() {
 
@@ -10,20 +11,26 @@ function LibraryLogin() {
 
     const [hasAccount, setHasAnAccount]  = useState(true);
 
+    const navigate = useNavigate()
+
     function loginCheck(){
-        alert("You have successfully logged in using user name which is "+userName+" and password is "+password);
+        if(userName === "admin" && password === "12345") {
+            navigate("/main");
+        } else{
+            alert("Invalid admin user name and password")
+        }
     }
 
     function navigateBetweenLoginAndSignUp(){
-        if(hasAccount){
+        if (hasAccount) {
             setHasAnAccount(false);
-        } else{
+        } else {
             setHasAnAccount(true);
         }
-        
     }
   return (
     <>
+
     { hasAccount ? (
     <div style={{border:"3px solid indigo", marginTop:"200px"}}>
         <div><h1>Sign In</h1></div>
